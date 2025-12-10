@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشفير الملفات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // تهيئة EmailJS بالمفتاح العام الخاص بك
+        emailjs.init("WW44FdbSfmXtokaKK");
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- العنوان الرئيسي -->
+        <header>
+            <h1>🔐 تشفير الملفات</h1>
+            <p class="supervisor">تحت إشراف/</p>
+            <h2 class="eng-name">ENG. Murad Abdulmoein</h2>
+        </header>
+
+        <!-- الجدول للنموذج -->
+        <form id="userForm" class="form-table">
+            <table>
+                <tr>
+                    <td><label for="name">الاسم الكامل:</label></td>
+                    <td><input type="text" id="name" required placeholder="أدخل اسمك الثلاثي"></td>
+                </tr>
+                <tr>
+                    <td><label for="email">البريد الإلكتروني:</label></td>
+                    <td>
+                        <input type="email" id="email" required 
+                               pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                               placeholder="example@domain.com">
+                        <small class="hint">يجب أن يكون بريداً صحيحاً مثل: name@example.com</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>المهنة:</label></td>
+                    <td>
+                        <div class="job-options">
+                            <label>
+                                <input type="radio" name="job" value="worker" required>
+                                <i class="fas fa-briefcase"></i> عامل
+                            </label>
+                            <label>
+                                <input type="radio" name="job" value="student">
+                                <i class="fas fa-graduation-cap"></i> طالب
+                            </label>
+                        </div>
+                    </td>
+                </tr>
+                
+                <!-- قسم العامل -->
+                <tr id="workerSection" class="hidden">
+                    <td colspan="2">
+                        <div class="verification-section">
+                            <h3><i class="fas fa-envelope"></i> مصادقة العامل</h3>
+                            <p>سيتم إرسال رمز تحقق إلى بريدك الإلكتروني</p>
+                            <div id="verificationCode" class="hidden">
+                                <input type="text" id="codeInput" placeholder="أدخل الرمز المكون من 6 أرقام" maxlength="6">
+                                <button type="button" onclick="verifyCode()" class="verify-btn">
+                                    <i class="fas fa-check-circle"></i> تحقق
+                                </button>
+                                <button type="button" onclick="sendCode()" class="resend-btn" id="resendBtn">
+                                    <i class="fas fa-redo"></i> إعادة إرسال
+                                </button>
+                                <div id="codeStatus" class="status-message"></div>
+                                <div id="timer" class="countdown"></div>
+                            </div>
+                            <div id="emailStatus" class="status-message"></div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <!-- قسم الطالب -->
+                <tr id="studentSection" class="hidden">
+                    <td colspan="2">
+                        <div class="university-section">
+                            <h3><i class="fas fa-university"></i> اختيار الجامعة</h3>
+                            <select id="university" onchange="updateAccessCount()">
+                                <option value="">اختر جامعتك</option>
+                                <option value="national">الجامعة الوطنية</option>
+                                <option value="sciences">جامعة العلوم والتكنولوجيا</option>
+                                <option value="saeed">جامعة السعيد</option>
+                            </select>
+                            <p id="accessInfo"></p>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td colspan="2" class="submit-cell">
+                        <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                            <i class="fas fa-sign-in-alt"></i> متابعة إلى التشفير
+                        </button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+        <!-- معلومات الجلسة -->
+        <div class="session-info" id="sessionInfo">
+            <!-- سيتم ملؤها بالجافاسكريبت -->
+        </div>
+
+        <!-- قسم التواصل والاستفسار -->
+        <div class="contact-section">
+            <h3><i class="fas fa-headset"></i> للتواصل والاستفسار</h3>
+            <div class="contact-links">
+                <a href="mailto:murad.noman77@gmail.com" class="contact-link email-link">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <span class="contact-title">البريد الإلكتروني</span>
+                        <span class="contact-detail">murad.noman77@gmail.com</span>
+                    </div>
+                </a>
+                
+               
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
